@@ -2,6 +2,8 @@
 
 Sudoku on a retro office terminal. The numbers are restless, and you work in shifts.
 
+It began with a small moment in *Severance*: Mark S. recognizes a drawing of a sudoku, even though innies shouldn't remember anything from outside work, a hint that severance isn't as clean as it looks. It's also a tribute to the show's strangely timeless design, where soft teal numbers drift on a calm screen, filling tidy bins and a progress percentage for work no one understands.
+
 **Play it:** https://severdoku.vercel.app (best viewed full screen)
 
 ![A sudoku grid glowing on a blue office terminal screen](public/cover.png)
@@ -41,7 +43,9 @@ Whether you finish, run out of time or clock out early, you can **Try again**, o
 Arrow keys move, <kbd>1</kbd> to <kbd>9</kbd> place, <kbd>N</kbd> toggles notes, <kbd>Backspace</kbd> erases, <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Z</kbd> undoes.
 
 ## Inspiration
-SeverDoku is inspired by *Severance*, the TV series about office workers whose work and personal memories have been surgically separated. Their job is "refining" numbers on an old-fashioned terminal: sorting digits that feel somehow wrong into numbered bins, without ever being told why. This game borrows that screen's look and mood (the glowing cyan numbers, the boxed file name and progress bar, the bins that open to swallow digits) and pairs it with a puzzle that actually has rules. The copy aims for the same polite, slightly unsettling corporate tone.
+While rewatching Severance I noticed that Mark S. somehow recognized a drawing of sudoku despite innies theoretically not being able to remember anything from their life outside of work. I thought that was a very fun writing choice, having something so benign the viewer wouldn’t think to question it actually reveal severance itself isn’t a very black and white process.
+
+I also found myself obsessing over the design of Severance. It seems to take place out of time as we know it. Characters have smartphones but drive cars that seem to be out of the 90s, their computers are chunky cream-colored computers that invoke the iMac but come with trackballs and stubby keyboards sit on low cubicle desks. The green office carpet in a cavernous white room at the end of endless, identical hallways that all lead to bizarre rooms that seemingly have no cohesion within the company. The screens share that unsettling calm, with soft teal numbers drifting on black, tidy little bins and a progress percentage that rewards work no one understands, so the whole world feels gentle and orderly while it hides how sinister it is. I fell in love with the design of the world and wanted to pay tribute to it with this little game dedicated to the moment I realized something was up.
 
 It is an unofficial fan project, not affiliated with any studio or company, and uses no names, logos or assets from the show.
 
