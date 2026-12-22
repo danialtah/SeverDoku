@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SeverDoku</title>
+    <meta name="description" content="A sudoku game on a retro office terminal. The numbers are restless, and you work in shifts." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- Link previews need full URLs -->
+    <meta property="og:url" content="https://severdoku.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SeverDoku" />
+    <meta property="og:description" content="A sudoku game on a retro office terminal. The numbers are restless, and you work in shifts." />
+    <meta property="og:image" content="https://severdoku.vercel.app/cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A sudoku grid glowing on a blue office terminal screen" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SeverDoku" />
+    <meta name="twitter:description" content="A sudoku game on a retro office terminal. The numbers are restless, and you work in shifts." />
+    <meta name="twitter:image" content="https://severdoku.vercel.app/cover.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#05080d" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page">
+      <p class="full">Best viewed full screen<button id="full" hidden>Go full screen</button></p>
+      <a href="#guide">Read the guide</a>
+    </header>
+
+    <main>
+      <div class="device">
+        <div class="screen" id="screen">
+          <div id="desk">
+            <div class="bar">
+              <span class="fname" id="fname"></span>
+              <span class="clock" id="clock"><span id="time"></span><b id="bonus" aria-hidden="true"></b></span>
+              <span class="pct"><b id="pct">0%</b> Complete</span>
+            </div>
+            <div class="rule" aria-hidden="true"></div>
+
+            <div class="play">
+              <div class="floor">
+                <div id="board" role="group" aria-label="Sudoku board"></div>
+                <div id="bins" aria-label="Nine bins, one for each box"></div>
+              </div>
+
+              <div class="side">
+                <p class="note" id="say" role="status"></p>
+                <div class="slip" id="slip">
+                  <span>Left by the previous shift</span>
+                  <p id="msg"></p>
+                </div>
+                <div class="perks">
+                  <h2>Rewards earned</h2>
+                  <ul id="perks"></ul>
+                </div>
+                <div id="keys"></div>
+                <div class="tools">
+                  <button class="tool" id="notes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11l-5 5H4z"/><path d="M15 20v-5h5"/><path d="M8 9h8M8 12.5h5"/></svg>Notes</button
+                  ><button class="tool" id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button
+                  ><button class="tool" id="erase"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-25 12 12)"><path d="M6 7.5h13q1.2 0 2 .9l.6.8q.9 1.1.9 2.3v1q0 1.2-.9 2.3l-.6.8q-.8.9-2 .9H6q-1.2 0-2-.9l-.6-.8q-.9-1.1-.9-2.3v-1q0-1.2.9-2.3l.6-.8q.8-.9 2-.9z"/><path d="M6 7.5q-1.5 4.5 0 9"/></g></svg>Erase</button>
+                </div>
+
+                <fieldset class="set">
+                  <legend>Level</legend>
+                  <div class="seg" id="levels"></div>
+                </fieldset>
+                <fieldset class="set">
+                  <legend>Timer</legend>
+                  <div class="seg" id="timers"></div>
+                  <p class="hint" id="thint"></p>
+                </fieldset>
+                <fieldset class="set">
+                  <legend>Number motion</legend>
+                  <div class="seg">
+                    <button id="mOn" aria-pressed="true">On</button><button id="mOff" aria-pressed="false">Off</button>
+                  </div>
+                </fieldset>
+
+                <div class="tools two">
+                  <button class="fold" id="fresh">New file</button
+                  ><button class="fold warn" id="leave">Clock out</button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div id="veil" hidden>
+            <div class="memo" role="dialog" aria-modal="true" aria-labelledby="vh" aria-describedby="vp">
+              <p class="kicker" id="vk"></p>
+              <h2 id="vh" tabindex="-1"></h2>
+              <p id="vp"></p>
+              <form id="noteform">
+                <label for="note">Your message<input id="note" maxlength="60" autocomplete="off" /></label>
+                <p id="warn" role="status"></p>
+                <div class="acts">
+                  <button type="submit" class="primary">Leave it and go</button
+                  ><button type="button" id="back">Back</button>
+                </div>
+              </form>
+              <div class="acts" id="acts"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section id="guide">
+      <div>
+        <h2>The rules you know</h2>
+        <div class="rules">
+          <p>Fill every empty cell with a digit from 1 to 9.</p>
+          <p>No digit repeats in any row, column or 3×3 box.</p>
+          <p>Each puzzle has exactly one solution, so you never have to guess.</p>
+        </div>
+        <h2>How to play</h2>
+        <div class="topic">
+          <h3>Placing digits</h3>
+          <p>
+            Select a cell, then press a number on the keypad or your keyboard. Press the same number again to
+            remove it, or use Erase. Undo takes back your last move. Digits that came with the file are marked
+            with a small bracket in the corner of their cell and cannot be changed.
+          </p>
+        </div>
+        <div class="topic">
+          <h3>Notes</h3>
+          <p>
+            Turn on Notes to pencil in the digits a cell might hold. Each number you press adds or removes a small
+            mark. When you place a digit, the matching marks in its row, column and box are cleared for you.
+          </p>
+        </div>
+        <div class="topic">
+          <h3>Mistakes</h3>
+          <p>
+            Two matching digits in the same row, column or box shake, turn red and are underlined until one of
+            them moves. With a cell selected, hover over a keypad number to see what it would clash with first.
+          </p>
+        </div>
+        <div class="topic">
+          <h3>Finishing a box</h3>
+          <p>
+            When a box is complete and correct, its bin at the bottom opens and the digits drop in. The box dims
+            and locks, but stays readable. If a full box won’t drop, its bin turns red: something in it is
+            wrong. Undo history is cleared each time a box drops.
+          </p>
+        </div>
+        <div class="topic">
+          <h3>The clock</h3>
+          <p>
+            Choose a five or ten minute shift, or no timer. Stern files allow five minutes only. The clock starts
+            with your first move and pauses while you are away from the page.
+          </p>
+        </div>
+        <div class="topic">
+          <h3>Rewards</h3>
+          <p>
+            Finishing a box that started mostly empty gives you time back, more on harder levels. Any box may
+            also earn a little extra time, a digit filled in by a colleague, or a small and nearly worthless
+            perk.
+          </p>
+        </div>
+        <div class="topic">
+          <h3>When a shift ends</h3>
+          <p>
+            If time runs out, or you clock out, you can try the same file again, open a new one, or leave a
+            message of up to 60 characters for the next shift. The next shift keeps your digits but not your
+            notes. Numerals are removed from messages.
+          </p>
+        </div>
+        <div class="topic">
+          <h3>Settings</h3>
+          <p>
+            Level sets how many digits you start with: Gentle gives the most, Stern the fewest. Changing level
+            or opening a new file asks first if you have started. Number motion turns the drifting and swelling
+            digits on or off.
+          </p>
+        </div>
+        <p class="keys">
+          On a keyboard: arrow keys move, <kbd>1</kbd> to <kbd>9</kbd> place, <kbd>N</kbd> switches notes,
+          <kbd>Backspace</kbd> erases, <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Z</kbd> undoes.
+        </p>
+        <p class="fan">An unofficial fan project. Not affiliated with any studio or company.</p>
+      </div>
+    </section>
+
+    <script type="module" src="js/game.js"></script>
+  </body>
+</html>
