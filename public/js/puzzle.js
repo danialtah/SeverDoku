@@ -58,6 +58,24 @@ export function make(clues, first) {
     if (count([...v], 2) > 1) v[i] = k;
     else left--;
   }
+  // No box may start already finished: open one cell in it, and give the clue
+  // back elsewhere so the clue count stays exact. Adding a clue never adds a
+  // solution, so only the opened cell needs checking.
+  for (let b = 0; b < 9; b++) {
+    const own = cellsOf(b);
+    if (own.some((i) => !v[i])) continue;
+    swap: for (const o of mix(own)) {
+      for (const g of mix(ALL)) {
+        if (v[g] || bx(g) === b) continue;
+        if (cellsOf(bx(g)).filter((i) => !v[i]).length < 2) continue;
+        v[g] = sol[g];
+        v[o] = 0;
+        if (count([...v], 2) === 1) break swap;
+        v[o] = sol[o];
+        v[g] = 0;
+      }
+    }
+  }
   if (first) {
     const b = cellsOf(4);
     b.forEach((i) => (v[i] = sol[i]));

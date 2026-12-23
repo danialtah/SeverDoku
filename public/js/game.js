@@ -926,7 +926,7 @@ document.addEventListener('keydown', (e) => {
     put(0);
   } else if (k === 'n' || k === 'N') {
     pencil();
-  } else if (e.target.closest('#board') && k.startsWith('Arrow')) {
+  } else if (k.startsWith('Arrow')) {
     e.preventDefault();
     const r = (s.sel / 9) | 0,
       c = s.sel % 9;
